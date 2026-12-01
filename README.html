@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Artifact &amp; Symbolism Sandbox — Civil War Time Capsule LibGuide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fbeae8;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e6f2ec;
+      --warning: #9a6312;
+      --warning-container: #f5e6c4;
+      --secondary-container: #e4eef2;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-border-strong: 1px solid var(--outline);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --focus: #1f4e5f;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Widget Box Frame (LibGuide Embedded Container) */
+    .widget-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Briefing Dossier Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .header-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+
+    .standfirst {
+      margin: var(--space-xs) 0 0 0;
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      max-width: 62ch;
+      line-height: 1.45;
+    }
+
+    /* Readiness Status Strip */
+    .readiness-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .readiness-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .readiness-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .readiness-score {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readiness-pips {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .pip {
+      height: 6px;
+      background: var(--outline-variant);
+      border-radius: var(--badge-radius);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .pip.done {
+      background: var(--positive);
+    }
+
+    .pip-caption {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Primary Tab Bar */
+    .sandbox-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 48px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .tab-btn:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .tab-num {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-num {
+      color: var(--primary-container);
+    }
+
+    .tab-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .tab-check {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--positive);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-check {
+      color: var(--primary-container);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    .tab-panel.active {
+      display: grid;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .index-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .rule-callout {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .rule-callout strong {
+      color: var(--on-surface);
+    }
+
+    .rule-callout p {
+      margin: 0;
+      font-size: var(--body-size);
+      max-width: 72ch;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8125rem;
+    }
+
+    .btn-chip {
+      appearance: none;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.45rem 0.8rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-chip[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.6rem 0.75rem;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    select {
+      padding-right: 2rem;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input[type="text"]:hover,
+    select:hover,
+    textarea:hover {
+      border-color: var(--outline);
+    }
+
+    /* Tab 1: Scale Check */
+    .scale-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .scale-card-good {
+      border-left: 4px solid var(--positive);
+    }
+
+    .scale-card-bad {
+      border-left: 4px solid var(--error);
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      width: fit-content;
+    }
+
+    .tag-pass {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .tag-fail {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .tag-warn {
+      background: var(--warning-container);
+      color: var(--tertiary);
+    }
+
+    .tag-info {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .scale-example-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+
+    .scale-example-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .scale-example-body {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .tester-panel {
+      background: var(--background);
+      border: var(--card-border-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .verdict-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      display: grid;
+      gap: 4px;
+    }
+
+    .verdict-banner.pass {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .verdict-banner.warn {
+      background: var(--warning-container);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .verdict-banner.fail {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .verdict-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .scale-svg-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    /* Tab 2: Symbolism Decoder Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .matrix-table-wrap {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      background: var(--surface-container-low);
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    table.matrix-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    table.matrix-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.matrix-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    table.matrix-table tbody tr:hover {
+      background: var(--background);
+    }
+
+    table.matrix-table tbody tr.selected {
+      background: var(--warning-container);
+    }
+
+    .decoder-inspector {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .decoder-inspector h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+    }
+
+    .chain-flow {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chain-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .chain-step-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+
+    .chain-step p {
+      margin: 2px 0 0 0;
+      font-size: 0.875rem;
+    }
+
+    /* Tab 3: Historical Inspiration Gallery */
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .gallery-card {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .gallery-card:hover {
+      background: var(--background);
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+
+    .gallery-card[aria-pressed="true"] {
+      border: 2px solid var(--secondary);
+      background: var(--secondary-container);
+    }
+
+    .gallery-thumb {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+    }
+
+    .gallery-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.25;
+    }
+
+    .gallery-card-dim {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .gallery-spotlight {
+      background: var(--background);
+      border: var(--card-border-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .spotlight-svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+    }
+
+    /* Tab 4: Approved Craft Materials & Safety */
+    .materials-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .check-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .check-item:hover {
+      border-color: var(--outline);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-text strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .check-text span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .safety-card {
+      background: var(--error-container);
+      border: 1px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .safety-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--error);
+    }
+
+    .safety-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+    }
+
+    /* Tab 5: Museum Plaque Draft Connection */
+    .plaque-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .plaque-form {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .plaque-form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .museum-placard {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .placard-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      display: grid;
+      gap: 4px;
+    }
+
+    .placard-kicker {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .placard-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .placard-subtitle {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .placard-body {
+      display: grid;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .placard-body p {
+      margin: 0;
+    }
+
+    .placard-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .rubric-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* SVG Theme Classes (Zero Inline Hex in Body) */
+    .svg-ink { stroke: var(--on-surface); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-ink-fill { fill: var(--on-surface); }
+    .svg-slate { stroke: var(--secondary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-slate-fill { fill: var(--secondary-container); stroke: var(--secondary); stroke-width: 1.75; }
+    .svg-gold-fill { fill: var(--primary-container); stroke: var(--on-surface); stroke-width: 1.75; }
+    .svg-paper-fill { fill: var(--surface-container-low); stroke: var(--on-surface); stroke-width: 1.75; }
+    .svg-stone-fill { fill: var(--surface-container); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .svg-pos-fill { fill: var(--positive-container); stroke: var(--positive); stroke-width: 1.75; }
+    .svg-err-fill { fill: var(--error-container); stroke: var(--error); stroke-width: 1.75; }
+    .svg-label-txt { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface); font-weight: 600; }
+    .svg-muted-txt { font-family: var(--font-label); font-size: 10px; fill: var(--on-surface-variant); }
+
+    /* Footer */
+    .widget-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 880px) {
+      .header-main,
+      .scale-layout,
+      .matrix-layout,
+      .gallery-layout,
+      .materials-layout,
+      .plaque-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sandbox-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+      }
+
+      .widget-frame {
+        padding: var(--space-md);
+      }
+
+      .sandbox-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .plaque-form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <section class="widget-frame" aria-label="Artifact and Symbolism Sandbox">
+      <!-- Dossier Header -->
+      <header class="dossier-header">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">LibGuide Sandbox</span>
+            <span class="dossier-meta">8th Grade Civil War Time Capsule · Step 4 Planning Workbench</span>
+          </div>
+          <button type="button" id="reset-sandbox-btn" class="btn btn-secondary btn-sm" onclick="handleResetSandbox(this)">Reset Sandbox</button>
+        </div>
+
+        <div class="header-main">
+          <div>
+            <h1 class="title">Artifact &amp; Symbolism Sandbox</h1>
+            <p class="standfirst">
+              Test the “carried item” size rule, decode Civil War symbolism from your research, inspect historical keepsakes, verify craft safety, and draft your two-paragraph museum plaque.
+            </p>
+          </div>
+          <aside class="readiness-box" aria-label="Sandbox Progress">
+            <div class="readiness-top">
+              <span class="readiness-label">Capsule Readiness</span>
+              <span id="readiness-count" class="readiness-score">0 / 5 Checks</span>
+            </div>
+            <div class="readiness-pips" aria-hidden="true">
+              <div class="pip" id="pip-0"></div>
+              <div class="pip" id="pip-1"></div>
+              <div class="pip" id="pip-2"></div>
+              <div class="pip" id="pip-3"></div>
+              <div class="pip" id="pip-4"></div>
+            </div>
+            <p id="readiness-summary" class="pip-caption">Work through each tab below to prepare your artifact for Build Day.</p>
+          </aside>
+        </div>
+      </header>
+
+      <!-- 5-Tab Navigation -->
+      <nav class="sandbox-tabs" role="tablist" aria-label="Sandbox Modules">
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-0" aria-selected="true" aria-controls="panel-0" onclick="switchTab(0)">
+          <span class="tab-num"><span>01 · RULE &amp; SCALE</span><span class="tab-check" id="tab-status-0"></span></span>
+          <span class="tab-title">Carried Item &amp; Scale Check</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="false" aria-controls="panel-1" onclick="switchTab(1)">
+          <span class="tab-num"><span>02 · DECODER</span><span class="tab-check" id="tab-status-1"></span></span>
+          <span class="tab-title">Symbolism Matrix</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" onclick="switchTab(2)">
+          <span class="tab-num"><span>03 · GALLERY</span><span class="tab-check" id="tab-status-2"></span></span>
+          <span class="tab-title">Historical Inspiration</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" onclick="switchTab(3)">
+          <span class="tab-num"><span>04 · MATERIALS</span><span class="tab-check" id="tab-status-3"></span></span>
+          <span class="tab-title">Craft &amp; Safety Rules</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" onclick="switchTab(4)">
+          <span class="tab-num"><span>05 · PLAQUE</span><span class="tab-check" id="tab-status-4"></span></span>
+          <span class="tab-title">Museum Plaque Draft</span>
+        </button>
+      </nav>
+
+      <!-- PANEL 0: Carried Item Rule & Scale Check -->
+      <section class="tab-panel active" id="panel-0" role="tabpanel" aria-labelledby="tab-btn-0">
+        <div class="section-head">
+          <h2>The “Carried Item” Rule &amp; Scale Check</h2>
+          <span class="index-badge">Constraint: 1 Portable Item · Fits Haversack or Pocket</span>
+        </div>
+
+        <div class="rule-callout">
+          <p><strong>Project Rule:</strong> Choose <strong>one single item</strong> that someone in your researched Civil War group could physically carry on them—inside a coat pocket, haversack, apron, or satchel. Your item must match 1861–1865 history <em>and</em> symbolize a deeper idea from your essay.</p>
+        </div>
+
+        <div class="scale-layout">
+          <div>
+            <div class="filter-bar" style="margin-bottom: var(--space-md);">
+              <span class="field-label" style="margin-right: var(--space-xs);">Compare Examples:</span>
+              <button type="button" class="btn-chip" id="scale-filter-all" aria-pressed="true" onclick="filterScaleExamples('all')">All (8)</button>
+              <button type="button" class="btn-chip" id="scale-filter-good" aria-pressed="false" onclick="filterScaleExamples('good')">Good Portable Items (4)</button>
+              <button type="button" class="btn-chip" id="scale-filter-bad" aria-pressed="false" onclick="filterScaleExamples('bad')">Non-Examples (4)</button>
+            </div>
+            <div id="scale-examples-grid" class="card-grid-2"></div>
+          </div>
+
+          <div class="tester-panel">
+            <div>
+              <span class="index-badge">Interactive Scale Tester</span>
+              <h3 style="margin: 4px 0 0 0; font-family: var(--font-headline); font-size: 1.15rem;">Test Your Planned Artifact</h3>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="scale-item-name">Planned Artifact Name</label>
+              <input type="text" id="scale-item-name" placeholder="e.g., Folded patriotic letter or carved wooden button" oninput="updateScaleCheck()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="scale-size-select">Approximate Replica Size</label>
+              <select id="scale-size-select" onchange="updateScaleCheck()">
+                <option value="pocket">Pocket-Sized (Under 4 inches — fits in hand or coat pocket)</option>
+                <option value="handheld">Haversack-Sized (4 to 8 inches — fits in satchel or folded flat)</option>
+                <option value="oversized">Oversized (Over 8 inches — too large for a carried capsule item)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="scale-era-select">Historical Fit (1861–1865)</label>
+              <select id="scale-era-select" onchange="updateScaleCheck()">
+                <option value="authentic">Authentic — existed during the Civil War &amp; fits my person</option>
+                <option value="anachronistic">Modern / Too Broad — modern material or an entire scene/diorama</option>
+              </select>
+            </div>
+
+            <div class="scale-svg-box" aria-label="Visual Scale Reference">
+              <svg id="scale-ruler-svg" viewBox="0 0 360 118" width="100%" height="118" role="img" aria-label="Capsule size comparison ruler">
+                <rect x="8" y="10" width="228" height="72" rx="4" class="svg-stone-fill"></rect>
+                <text x="16" y="26" class="svg-label-txt">CAPSULE POCKET ZONE (MAX 8 INCHES)</text>
+                <line x1="16" y1="98" x2="344" y2="98" class="svg-ink"></line>
+                <line x1="16" y1="92" x2="16" y2="104" class="svg-ink"></line>
+                <line x1="130" y1="92" x2="130" y2="104" class="svg-ink"></line>
+                <line x1="236" y1="92" x2="236" y2="104" class="svg-ink"></line>
+                <line x1="344" y1="92" x2="344" y2="104" class="svg-ink"></line>
+                <text x="14" y="114" class="svg-muted-txt">0"</text>
+                <text x="122" y="114" class="svg-muted-txt">4"</text>
+                <text x="228" y="114" class="svg-muted-txt">8" MAX</text>
+                <text x="320" y="114" class="svg-muted-txt">12"+</text>
+                <rect id="scale-bar-rect" x="16" y="38" width="96" height="32" rx="3" class="svg-pos-fill"></rect>
+                <text id="scale-bar-label" x="24" y="58" class="svg-label-txt">Your Item: ~3–4" (Pocket Fit)</text>
+              </svg>
+            </div>
+
+            <div id="scale-verdict" class="verdict-banner pass">
+              <span class="verdict-title" id="scale-verdict-title">Type an artifact name to run the scale check</span>
+              <span id="scale-verdict-text" style="font-size: 0.875rem;">Enter your idea above. A good artifact is one portable object under 8 inches that fits 1861–1865 daily life.</span>
+            </div>
+
+            <button type="button" class="btn" onclick="sendScaleToPlaque()">Use This Artifact in Plaque Draft →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 1: Symbolism Decoder Matrix -->
+      <section class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-btn-1">
+        <div class="section-head">
+          <h2>Symbolism Decoder Matrix</h2>
+          <span class="index-badge">Translate Research Evidence → Symbolic Physical Object</span>
+        </div>
+
+        <div class="rule-callout">
+          <p><strong>What is Symbolism?</strong> Symbolism is when a concrete object represents a deeper idea, emotion, or historical struggle (for example, broken chains symbolize freedom and emancipation). Click any row below to inspect how research evidence maps to a carried item.</p>
+        </div>
+
+        <div class="filter-bar">
+          <span class="field-label" style="margin-right: var(--space-xs);">Filter by Group:</span>
+          <button type="button" class="btn-chip" id="sym-filter-all" aria-pressed="true" onclick="filterSymbolism('all')">All Symbols (13)</button>
+          <button type="button" class="btn-chip" id="sym-filter-soldiers" aria-pressed="false" onclick="filterSymbolism('soldiers')">Soldiers &amp; POWs</button>
+          <button type="button" class="btn-chip" id="sym-filter-freedom" aria-pressed="false" onclick="filterSymbolism('freedom')">Enslaved, Freedmen &amp; Abolitionists</button>
+          <button type="button" class="btn-chip" id="sym-filter-homefront" aria-pressed="false" onclick="filterSymbolism('homefront')">Homefront, Nurses &amp; Refugees</button>
+          <button type="button" class="btn-chip" id="sym-filter-identity" aria-pressed="false" onclick="filterSymbolism('identity')">Children, Leaders &amp; Immigrants</button>
+        </div>
+
+        <div class="matrix-layout">
+          <div class="matrix-table-wrap">
+            <table class="matrix-table" aria-label="Symbolism Decoder Matrix">
+              <thead>
+                <tr>
+                  <th>Physical Object</th>
+                  <th>Core Symbolism</th>
+                  <th>Best-Fit Groups</th>
+                </tr>
+              </thead>
+              <tbody id="symbolism-tbody"></tbody>
+            </table>
+          </div>
+
+          <aside class="decoder-inspector" id="symbolism-inspector" aria-live="polite">
+            <div>
+              <span class="index-badge" id="sym-insp-group">Selected Artifact Symbol</span>
+              <h3 id="sym-insp-title">Select a row to decode</h3>
+            </div>
+            <div class="chain-flow">
+              <div class="chain-step">
+                <div class="chain-step-label">1. Research Finding (Evidence)</div>
+                <p id="sym-insp-finding"></p>
+              </div>
+              <div class="chain-step">
+                <div class="chain-step-label">2. Carried Physical Object</div>
+                <p id="sym-insp-object"></p>
+              </div>
+              <div class="chain-step">
+                <div class="chain-step-label">3. Deeper Symbolic Meaning</div>
+                <p id="sym-insp-meaning"></p>
+              </div>
+              <div class="chain-step">
+                <div class="chain-step-label">4. Topic Examples from LibGuide</div>
+                <p id="sym-insp-people"></p>
+              </div>
+            </div>
+            <button type="button" class="btn" onclick="applySymbolToPlaque()">Load Symbol into Plaque Draft →</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PANEL 2: Historical Inspiration Gallery -->
+      <section class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-btn-2">
+        <div class="section-head">
+          <h2>Historical Inspiration Gallery</h2>
+          <span class="index-badge">Primary Material Culture Examples (1861–1865)</span>
+        </div>
+
+        <div class="rule-callout">
+          <p><strong>Why “Stuff” Matters:</strong> Historians of Civil War material culture note that objects carried on the body or in the hand—letters, badges, pocket books, and keepsakes—reveal how ordinary people held onto faith, identity, and home during war. Click an artifact card to inspect dimensions and classroom build tips.</p>
+        </div>
+
+        <div class="gallery-layout">
+          <div id="gallery-cards-grid" class="gallery-grid" aria-label="Carried Artifact Gallery"></div>
+
+          <aside class="gallery-spotlight" id="gallery-spotlight" aria-live="polite">
+            <div class="spotlight-svg-stage" id="gallery-spotlight-svg"></div>
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="status-tag tag-info" id="gallery-spot-dim"></span>
+                <span class="index-badge" id="gallery-spot-era">1861–1865</span>
+              </div>
+              <h3 id="gallery-spot-title" style="margin: var(--space-xs) 0 4px 0; font-family: var(--font-headline); font-size: 1.25rem;"></h3>
+              <p id="gallery-spot-who" style="margin: 0; font-size: 0.875rem; color: var(--secondary); font-weight: 600;"></p>
+            </div>
+            <p id="gallery-spot-history" style="margin: 0; font-size: 0.9rem;"></p>
+            <div class="chain-step">
+              <div class="chain-step-label">Classroom Recreation Tip</div>
+              <p id="gallery-spot-tip"></p>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="useGalleryInspiration()">Use This Idea as My Starting Point →</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PANEL 3: Approved Craft Materials & Safety Guidelines -->
+      <section class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-btn-3">
+        <div class="section-head">
+          <h2>Approved Craft Materials &amp; Safety Guidelines</h2>
+          <span class="index-badge">Day 7–8 Build Preparation</span>
+        </div>
+
+        <div class="materials-layout">
+          <div class="figure-card">
+            <div>
+              <span class="index-badge">Supply Checklist</span>
+              <h3 style="margin: 4px 0 4px 0; font-family: var(--font-headline);">Approved Classroom Materials</h3>
+              <p class="field-hint">Check the materials you plan to bring or use from the library craft station.</p>
+            </div>
+            <div id="materials-checklist" class="check-list"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="safety-card">
+              <h3>Non-Negotiable Safety &amp; Capsule Rules</h3>
+              <ul class="safety-list">
+                <li><strong>No weapons or realistic weapon replicas:</strong> Zero metal blades, sharp tools, replica guns, bullets, or gunpowder props.</li>
+                <li><strong>No glass, sharp tin, or liquids:</strong> Substitute foil-wrapped cardboard or painted clay so nothing breaks or leaks inside the time capsule.</li>
+                <li><strong>No perishable food:</strong> Never pack real bread, hardtack, or fruit—craft food rations out of air-dry clay or painted cardboard.</li>
+                <li><strong>Classroom-safe adhesives only:</strong> Use glue sticks, white school glue, tape, or yarn; ask your teacher before using any hot glue.</li>
+                <li><strong>Student-crafted effort:</strong> Don’t drop in an unedited modern store item—shape, age, or label it to match 1861–1865 history.</li>
+              </ul>
+            </div>
+
+            <div class="figure-card">
+              <span class="index-badge">Safety Sign-Off</span>
+              <div id="safety-checklist" class="check-list"></div>
+              <div id="materials-verdict" class="verdict-banner warn">
+                <span class="verdict-title" id="materials-verdict-title">Select at least 1 material and confirm all 3 safety checks</span>
+                <span id="materials-verdict-text" style="font-size: 0.875rem;">Complete the checklist to clear your build plan for Day 8.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: Museum Plaque Draft Connection -->
+      <section class="tab-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-btn-4">
+        <div class="section-head">
+          <h2>Museum Plaque Draft Connection</h2>
+          <span class="index-badge">2-Paragraph Exhibit Label Preview (Artifact Description Guide)</span>
+        </div>
+
+        <div class="rule-callout">
+          <p><strong>Exhibit Label Formula:</strong> Your final plaque combines the sentence stems from the <em>Artifact Description Guide</em> into two clear paragraphs: <strong>Paragraph 1</strong> identifies the object, date, place, and owner; <strong>Paragraph 2</strong> explains what it shows, its symbolism, and how it supports your essay thesis.</p>
+        </div>
+
+        <div class="preset-row">
+          <span class="field-label" style="margin-right: var(--space-xs);">Load Model Example:</span>
+          <button type="button" class="btn-chip" onclick="loadPlaquePreset(0)">Harriet Tubman (Lantern Token)</button>
+          <button type="button" class="btn-chip" onclick="loadPlaquePreset(1)">Robert Smalls (Signal Ribbon)</button>
+          <button type="button" class="btn-chip" onclick="loadPlaquePreset(2)">Clara Barton (Linen Bandage)</button>
+          <button type="button" class="btn-chip" onclick="loadPlaquePreset(3)">Tillie Pierce (Pressed Flower)</button>
+        </div>
+
+        <div class="plaque-layout">
+          <form class="plaque-form" onsubmit="return false;">
+            <div class="plaque-form-row">
+              <div class="field-group">
+                <label class="field-label" for="plaque-person">Researched Person / Group</label>
+                <input type="text" id="plaque-person" placeholder="e.g., Susie King Taylor (Freedmen / Nurse)" oninput="updatePlaquePreview()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="plaque-curator">Student Curator Name</label>
+                <input type="text" id="plaque-curator" placeholder="Your name (optional)" oninput="updatePlaquePreview()">
+              </div>
+            </div>
+
+            <div class="plaque-form-row">
+              <div class="field-group">
+                <label class="field-label" for="plaque-artifact">Artifact Title</label>
+                <input type="text" id="plaque-artifact" placeholder="e.g., Folded Camp Spelling Book" oninput="updatePlaquePreview()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="plaque-origin">When &amp; Where Created</label>
+                <input type="text" id="plaque-origin" placeholder="e.g., 1863 in Port Royal, South Carolina" oninput="updatePlaquePreview()">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="plaque-usedby">Paragraph 1 · Who Used It &amp; Physical Details</label>
+              <textarea id="plaque-usedby" placeholder="Describe what the artifact is made of, who carried or created it, and how it was used during the war..." oninput="updatePlaquePreview()"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="plaque-symbolism">Paragraph 2 · Research Meaning &amp; Symbolism</label>
+              <textarea id="plaque-symbolism" placeholder="Explain what this object reveals about daily life/hardships and what deeper idea it symbolizes..." oninput="updatePlaquePreview()"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="plaque-thesis">Thesis Connection (Why It Matters)</label>
+              <textarea id="plaque-thesis" placeholder="Connect back to your essay thesis: This artifact supports my thesis because it provides evidence that..." oninput="updatePlaquePreview()"></textarea>
+            </div>
+          </form>
+
+          <aside aria-label="Live Museum Plaque Preview">
+            <div class="museum-placard">
+              <div class="placard-header">
+                <div class="placard-kicker">
+                  <span>TIME CAPSULE EXHIBIT LABEL</span>
+                  <span id="preview-curator">CURATOR: 8TH GRADE HISTORIAN</span>
+                </div>
+                <h3 class="placard-title" id="preview-title">Untitled Artifact</h3>
+                <div class="placard-subtitle" id="preview-meta">Civil War Group / Person · 1861–1865</div>
+              </div>
+
+              <div class="placard-body">
+                <p id="preview-para-1"></p>
+                <p id="preview-para-2"></p>
+              </div>
+
+              <div class="placard-footer">
+                <div class="rubric-pills" id="rubric-pills"></div>
+                <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap; align-items: center;">
+                  <span id="copy-feedback" class="inline-feedback" aria-live="polite"></span>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="copyPlaqueText()">Copy Label</button>
+                  <button type="button" class="btn btn-sm" onclick="downloadPlaqueText()">Download .txt</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="widget-footer">
+        <span>Sources: 8th Grade Civil War Time Capsule LibGuide, Artifact Brainstorming &amp; Description Guides, Autry Museum Civil War Symbolism Curriculum, and Civil War Material Culture Scholarship.</span>
+        <span id="save-status">Progress saved automatically</span>
+      </footer>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SCALE_EXAMPLES = [
+      {
+        id: `ex-letter`,
+        kind: `good`,
+        title: `Patriotic Letter & Envelope`,
+        size: `5.5" × 3.25"`,
+        why: `Soldiers sent over a million letters home monthly. Fits inside any breast pocket or capsule and reflects personal beliefs.`
+      },
+      {
+        id: `ex-bible`,
+        kind: `good`,
+        title: `Pocket Bible / Prayer Book`,
+        size: `3.5" × 5"`,
+        why: `Small enough to carry on a march or in a prison camp; symbolizes faith, literacy, and resilience under hardship.`
+      },
+      {
+        id: `ex-cup`,
+        kind: `good`,
+        title: `Miniature Tin Cup / Plate`,
+        size: `3.5" diameter`,
+        why: `Tied to a haversack strap; compact and authentic for showing camp rations, hunger, or homefront scarcity.`
+      },
+      {
+        id: `ex-badge`,
+        kind: `good`,
+        title: `Carved Corps Badge or Button`,
+        size: `2" × 2"`,
+        why: `Worn directly on a coat or tucked in a pocket; demonstrates personal identity, unit pride, or spare-time carving.`
+      },
+      {
+        id: `ex-rifle`,
+        kind: `bad`,
+        title: `Full-Size Rifle or Bayonet`,
+        size: `56" long`,
+        why: `Fails both scale and safety rules: far too large to fit inside a class time capsule and violates school weapon safety rules.`
+      },
+      {
+        id: `ex-tent`,
+        kind: `bad`,
+        title: `Soldier’s Canvas Tent`,
+        size: `6 ft × 6 ft`,
+        why: `Not a portable personal keepsake carried in a pocket or haversack, and cannot physically fit in a shared capsule.`
+      },
+      {
+        id: `ex-diorama`,
+        kind: `bad`,
+        title: `Shoebox Battlefield Diorama`,
+        size: `Multi-item scene`,
+        why: `The project calls for ONE carried item—not an entire multi-object battle scene.`
+      },
+      {
+        id: `ex-phone`,
+        kind: `bad`,
+        title: `Modern Printed Map or Plastic Bottle`,
+        size: `Anachronistic`,
+        why: `Uses modern technology or plastics that did not exist in 1861–1865. Choose period-accurate materials instead.`
+      }
+    ];
+
+    const SYMBOLISM_DATA = [
+      {
+        id: `chains`,
+        group: `freedom`,
+        object: `Broken Chains (clay/cardboard link)`,
+        symbolism: `Freedom & emancipation`,
+        groupsLabel: `Enslaved People, Abolitionists`,
+        finding: `Researched how self-emancipated individuals and activists pushed to end slavery.`,
+        meaning: `Snapped iron links represent the destruction of bondage and the transition from enslaved property to free citizen.`,
+        people: `Harriet Tubman, Frederick Douglass, Wallace Turnage, Sojourner Truth`
+      },
+      {
+        id: `flag`,
+        group: `identity`,
+        object: `Folded Union Flag / Ribbon`,
+        symbolism: `Loyalty, Constitution & citizenship`,
+        groupsLabel: `Soldiers, Freedmen, Leaders`,
+        finding: `Read about troops and Black volunteers fighting to preserve the Union and earn equal rights.`,
+        meaning: `Fabric colors and stars represent preserving the United States Constitution and claiming full citizenship.`,
+        people: `William H. Carney, Robert Smalls, Abraham Lincoln, Joshua Chamberlain`
+      },
+      {
+        id: `boots`,
+        group: `soldiers`,
+        object: `Worn Boot Sole / Mini Boot`,
+        symbolism: `Endurance & long marches`,
+        groupsLabel: `Soldiers, Civilian Refugees`,
+        finding: `Sources describe marches of 20+ miles a day in mud or snow with worn-out footwear.`,
+        meaning: `Scuffed leather captures physical exhaustion, perseverance, and displacement across battlefields.`,
+        people: `Ulysses S. Grant, Albert Cashier, Johnny Clem, Cornelia McDonald`
+      },
+      {
+        id: `quilt`,
+        group: `homefront`,
+        object: `Stitched Quilt Patch / Blanket Scrap`,
+        symbolism: `Family, survival & resourcefulness`,
+        groupsLabel: `Homefront Women, Refugees, Enslaved`,
+        finding: `Families sewed scraps together to keep soldiers warm and protect displaced households.`,
+        meaning: `Patched cloth stands for family ties, creativity under shortage, and care stitched by hand.`,
+        people: `Mary Todd Lincoln, Sarah Steer, Elizabeth Botume, Harriet Jacobs`
+      },
+      {
+        id: `lantern`,
+        group: `freedom`,
+        object: `Mini Candle / Paper Lantern`,
+        symbolism: `Hope, guidance & vigilance`,
+        groupsLabel: `Abolitionists, Spies, Nurses`,
+        finding: `Learned about Underground Railroad routes at night or nurses tending wounded by candlelight.`,
+        meaning: `A small flame represents hope in dark crises, secret guidance to freedom, and night watchfulness.`,
+        people: `Harriet Tubman, Laura Smith Haviland, Elizabeth Van Lew, Clara Barton`
+      },
+      {
+        id: `bible`,
+        group: `soldiers`,
+        object: `Pocket Bible / Prayer Book`,
+        symbolism: `Faith & inner resilience`,
+        groupsLabel: `Soldiers, POWs, Enslaved People`,
+        finding: `Diaries show soldiers, POWs, and enslaved people relied on scripture for courage and literacy.`,
+        meaning: `A worn pocket volume symbolizes spiritual strength, hope for survival, and secret education.`,
+        people: `Susie King Taylor, Robert Hale Kellogg, Stonewall Jackson, John Washington`
+      },
+      {
+        id: `cup`,
+        group: `soldiers`,
+        object: `Empty Plate / Tin Camp Cup`,
+        symbolism: `Hunger, scarcity & camp endurance`,
+        groupsLabel: `POWs, Soldiers, Homefront`,
+        finding: `Found evidence of severe food shortages in Andersonville prison or Confederate homefront food riots.`,
+        meaning: `An empty tin dish makes daily hunger, siege rationing, and survival tangible to museum visitors.`,
+        people: `John McElroy, Thomas O'Dea, Abner Small, Emma LeConte`
+      },
+      {
+        id: `bandage`,
+        group: `homefront`,
+        object: `Rolled Linen Bandage`,
+        symbolism: `Wounds, sacrifice & healing`,
+        groupsLabel: `Nurses, Doctors, Soldiers`,
+        finding: `Read about field hospitals, disease, and women stepping into medical leadership roles.`,
+        meaning: `Clean rolled cloth symbolizes humanitarian courage, care for the wounded, and medical reform.`,
+        people: `Clara Barton, Dorothea Dix, Dr. Mary Edwards Walker, Dr. Alexander T. Augusta`
+      },
+      {
+        id: `instrument`,
+        group: `identity`,
+        object: `Mini Harmonica / Drumstick`,
+        symbolism: `Morale, culture & unity`,
+        groupsLabel: `Soldiers, Children, Enslaved`,
+        finding: `Researched camp songs, drummer boys, and spirituals sung for strength.`,
+        meaning: `Music carried in a pocket lifted camp morale, preserved culture, and united comrades across divides.`,
+        people: `Charles "Charley" King, Orion Howe, Frances Ellen Watkins Harper`
+      },
+      {
+        id: `photo`,
+        group: `homefront`,
+        object: `Tintype Portrait Frame`,
+        symbolism: `Memory & loved ones left behind`,
+        groupsLabel: `Photographers, Families, Soldiers`,
+        finding: `Soldiers carried family photos into battle while Mathew Brady’s team documented the human cost.`,
+        meaning: `A small framed portrait stands for memory, separation from family, and bearing historical witness.`,
+        people: `Mathew Brady, Alexander Gardner, Timothy O'Sullivan, Willie Lincoln`
+      },
+      {
+        id: `watch`,
+        group: `identity`,
+        object: `Cardboard Pocket Watch`,
+        symbolism: `Time passing & longing for peace`,
+        groupsLabel: `Military Leaders, Spies, Families`,
+        finding: `Letters often counted days until enlistment ended or families could reunite safely.`,
+        meaning: `Stopped or ticking hands represent waiting through war, split-second command choices, and yearning for peace.`,
+        people: `Belle Boyd, Rose O'Neal Greenhow, Carl Schurz, Robert E. Lee`
+      },
+      {
+        id: `cloth`,
+        group: `homefront`,
+        object: `Torn Uniform or Dress Scrap`,
+        symbolism: `Displacement, poverty & trauma`,
+        groupsLabel: `Refugees, POWs, Immigrants`,
+        finding: `Sources highlight 700,000 displaced civilians and soldiers wearing ragged uniforms after long campaigns.`,
+        meaning: `Frayed fabric shows the physical toll of war on ordinary bodies and uprooted families.`,
+        people: `Sarah Morgan Dawson, Phoebe Pember, Patrick Cleburne, Ely S. Parker`
+      },
+      {
+        id: `envelope`,
+        group: `soldiers`,
+        object: `Illustrated Letter & Envelope`,
+        symbolism: `Voice, belief & connection home`,
+        groupsLabel: `Soldiers, Women, Immigrants`,
+        finding: `Soldiers and civilians mailed patriotic envelopes with mottos and letters sharing daily struggles.`,
+        meaning: `Paper and ink carried personal beliefs across battle lines and kept distant families connected.`,
+        people: `Peter Welsh, Jourdon Anderson, Carrie Berry, Tillie Pierce`
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      {
+        id: `gal-bible`,
+        title: `Pocket Testament`,
+        dim: `3.5" × 5" · Pocket-Sized`,
+        who: `Carried by Union & Confederate soldiers, POWs, and newly literate Freedmen`,
+        history: `Small leather- or cloth-bound pocket Bibles fit neatly inside a wool coat breast pocket. For soldiers and prisoners at camps like Andersonville, they offered comfort; for formerly enslaved people like Susie King Taylor, small books were also tools for secret and post-emancipation literacy.`,
+        tip: `Fold tea-stained cardstock into a miniature booklet, glue a dark brown paper cover over cardboard, and hand-letter a date (1863) inside the front flap.`,
+        symbolId: `bible`
+      },
+      {
+        id: `gal-letter`,
+        title: `Patriotic Envelope & Letter`,
+        dim: `5.5" × 3.25" · Haversack/Pocket`,
+        who: `Used by soldiers, homefront families, and immigrant regiments`,
+        history: `During the Civil War, soldiers sent over one million letters home every month. Printers produced patriotic envelopes featuring eagles, flags, and mottos like “The Constitution must be sustained” so senders could visibly express their beliefs.`,
+        tip: `Use the origami envelope folding method with plain paper, draw a historically accurate 1861–1865 border or slogan in colored pencil, and tuck a handwritten note inside.`,
+        symbolId: `envelope`
+      },
+      {
+        id: `gal-flower`,
+        title: `Pressed Flower & Diary Slip`,
+        dim: `2.5" × 4" · Flat Keepsake`,
+        who: `Kept by women on the homefront, children, and distant soldiers`,
+        history: `Young diarists such as Tillie Pierce in Gettysburg and Carrie Berry in Atlanta documented civilian life under siege. Pressed wildflowers tucked into letters or diary pages preserved a fragile piece of home and peace amid destruction.`,
+        tip: `Draw or press a paper flower onto a small aged card tied with cotton twine, paired with a brief dated quote from your primary source.`,
+        symbolId: `photo`
+      },
+      {
+        id: `gal-carving`,
+        title: `Carved Bone Token / Corps Badge`,
+        dim: `2" × 2" · Uniform / Pocket`,
+        who: `Carved by soldiers in winter camp and Prisoners of War`,
+        history: `Union corps badges (circles, trefoils, stars) let troops wear identity on their caps, while bored soldiers and POWs carved small buttons, rings, and keepsakes from wood or bone scraps to pass long days in camp.`,
+        tip: `Shape air-dry clay into a 2-inch corps badge (like a star or crescent) or carved button, let it dry overnight, and paint it matte bone-white or brass-ochre.`,
+        symbolId: `flag`
+      },
+      {
+        id: `gal-cup`,
+        title: `Tin Camp Cup`,
+        dim: `3.5" tall · Haversack Strap`,
+        who: `Carried by infantrymen, refugees, and POWs`,
+        history: `A soldier’s tin cup hung on the outside of a haversack to boil coffee, collect water, or measure meager cornmeal rations. In prison camps or besieged cities, an empty cup symbolized constant hunger and survival.`,
+        tip: `Roll gray cardstock into a 3.5-inch cylinder with a cardboard base and paper handle—never use real sharp-edged tin cans.`,
+        symbolId: `cup`
+      },
+      {
+        id: `gal-bandage`,
+        title: `Rolled Linen Bandage`,
+        dim: `3" roll · Medical Satchel`,
+        who: `Carried by Civil War nurses, surgeons, and hospital matrons`,
+        history: `Medical pioneers like Clara Barton, Dorothea Dix, and Dr. Alexander T. Augusta transformed battlefield care. Rolling clean linen bandages on the homefront and carrying them to field hospitals became an enduring emblem of relief.`,
+        tip: `Cut a 2-inch-wide strip of clean white cotton or muslin scrap fabric, fray the edges slightly, roll tightly, and tie with twine and a paper supply tag.`,
+        symbolId: `bandage`
+      }
+    ];
+
+    const APPROVED_MATERIALS = [
+      { id: `mat-paper`, name: `Paper, cardstock, or tea-stained stationery`, desc: `Letters, patriotic envelopes, diary pages, paper badges` },
+      { id: `mat-clay`, name: `Air-dry clay or modeling dough`, desc: `Carved buttons, broken chain links, tokens, hardtack replicas` },
+      { id: `mat-fabric`, name: `Felt, scrap fabric, yarn, or thread`, desc: `Quilt patches, rolled bandages, flags, worn cloth` },
+      { id: `mat-cardboard`, name: `Cardboard or cereal-box backing`, desc: `Book covers, tintype frames, miniature watch cases` },
+      { id: `mat-markers`, name: `Markers, colored pencils, ink & twine`, desc: `Period lettering, mottos, stitching, assembly` }
+    ];
+
+    const SAFETY_CHECKS = [
+      { id: `safe-weapon`, name: `Zero weapons, sharp metal, or glass`, desc: `Confirmed: no blades, sharp tin edges, glass, or replica guns` },
+      { id: `safe-food`, name: `Zero perishable food or liquids`, desc: `Confirmed: any food/drink symbolism uses clay or paper` },
+      { id: `safe-fit`, name: `Fits inside the class time capsule`, desc: `Confirmed: single portable item under 8 inches` }
+    ];
+
+    const PLAQUE_PRESETS = [
+      {
+        person: `Harriet Tubman (Abolitionist & Union Spy)`,
+        curator: `8th Grade Historian`,
+        artifact: `Pocket Lantern Token`,
+        origin: `1863 in Beaufort, South Carolina`,
+        usedby: `My artifact is a miniature lantern token shaped from clay and dark paper. It was carried by Harriet Tubman during her Union scouting missions and Underground Railroad rescues in the South Carolina Lowcountry to guide enslaved people safely at night.`,
+        symbolism: `This artifact shows that Tubman risked recapture daily while serving as a spy and liberator. The small covered flame symbolizes hope, secrecy, and guidance from bondage to freedom.`,
+        thesis: `This artifact supports my thesis because it provides evidence that enslaved and formerly enslaved women actively shaped Union intelligence and emancipation during the Civil War.`
+      },
+      {
+        person: `Robert Smalls (African American Soldier & Sailor)`,
+        curator: `8th Grade Historian`,
+        artifact: `Signal Ribbon & Pocket Compass`,
+        origin: `1862 in Charleston Harbor, South Carolina`,
+        usedby: `My artifact is a folded navy signal ribbon and paper compass. It represents the navigational tools used by Robert Smalls in May 1862 when he piloted the Confederate steamer CSS Planter past harbor forts to deliver his family and crew to the Union blockade.`,
+        symbolism: `This artifact shows the careful planning and courage Smalls needed under constant surveillance. The compass symbolizes self-determination, new direction, and Black men claiming citizenship through military service.`,
+        thesis: `This artifact supports my thesis because it proves that African American sailors transformed their wartime knowledge into freedom and lasting political leadership.`
+      },
+      {
+        person: `Clara Barton (Civil War Nurse)`,
+        curator: `8th Grade Historian`,
+        artifact: `Rolled Linen Field Bandage`,
+        origin: `1862 near Antietam, Maryland`,
+        usedby: `My artifact is a tightly rolled strip of plain linen cloth tied with cotton twine. Nurses like Clara Barton carried donated bandages and medical supplies directly to front-line field hospitals when army wagons ran out.`,
+        symbolism: `This artifact shows the overwhelming casualties and lack of supplies in Civil War hospitals. Clean linen symbolizes urgent humanitarian care, persistence, and women stepping into public medical roles.`,
+        thesis: `This artifact supports my thesis because it demonstrates how wartime medical crises pushed women to organize nationwide relief systems that later became the American Red Cross.`
+      },
+      {
+        person: `Tillie Pierce (Child & Civilian Witness)`,
+        curator: `8th Grade Historian`,
+        artifact: `Pressed Wildflower & Diary Slip`,
+        origin: `July 1863 in Gettysburg, Pennsylvania`,
+        usedby: `My artifact is a small pressed wildflower tucked inside a folded diary page. Fifteen-year-old Tillie Pierce documented fleeing her home and helping care for wounded soldiers during the three-day Battle of Gettysburg.`,
+        symbolism: `This artifact shows how the Civil War turned children’s everyday towns into battlegrounds. The fragile pressed flower symbolizes lost childhood peace and civilian memory preserved on paper.`,
+        thesis: `This artifact supports my thesis because it shows that children were not distant bystanders—they witnessed combat firsthand and left vital primary-source records.`
+      }
+    ];
+
+    const appState = {
+      activeTab: 0,
+      scaleFilter: `all`,
+      scaleItemName: ``,
+      scaleSize: `pocket`,
+      scaleEra: `authentic`,
+      scaleChecked: false,
+      symbolFilter: `all`,
+      selectedSymbolId: `chains`,
+      symbolExplored: false,
+      selectedGalleryId: `gal-bible`,
+      galleryExplored: false,
+      checkedMaterials: [],
+      checkedSafety: [],
+      plaque: {
+        person: ``,
+        curator: ``,
+        artifact: ``,
+        origin: ``,
+        usedby: ``,
+        symbolism: ``,
+        thesis: ``
+      }
+    };
+
+    function saveState() {
+      const statusEl = document.getElementById(`save-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).then(function() {
+          if (statusEl) statusEl.textContent = `Progress saved to notebook`;
+        }).catch(function() {
+          if (statusEl) statusEl.textContent = `Working in local session`;
+        });
+      }
+    }
+
+    function switchTab(index) {
+      appState.activeTab = index;
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`tab-btn-` + i);
+        const panel = document.getElementById(`panel-` + i);
+        if (btn) btn.setAttribute(`aria-selected`, i === index ? `true` : `false`);
+        if (panel) {
+          if (i === index) panel.classList.add(`active`);
+          else panel.classList.remove(`active`);
+        }
+      }
+      if (index === 1) appState.symbolExplored = true;
+      if (index === 2) appState.galleryExplored = true;
+      updateReadiness();
+      saveState();
+    }
+
+    function filterScaleExamples(filter) {
+      appState.scaleFilter = filter;
+      const btns = [`all`, `good`, `bad`];
+      btns.forEach(function(k) {
+        const el = document.getElementById(`scale-filter-` + k);
+        if (el) el.setAttribute(`aria-pressed`, k === filter ? `true` : `false`);
+      });
+      renderScaleExamples();
+      saveState();
+    }
+
+    function renderScaleExamples() {
+      const grid = document.getElementById(`scale-examples-grid`);
+      if (!grid) return;
+      const filtered = SCALE_EXAMPLES.filter(function(item) {
+        return appState.scaleFilter === `all` || item.kind === appState.scaleFilter;
+      });
+      grid.innerHTML = filtered.map(function(item) {
+        const isGood = item.kind === `good`;
+        const cardCls = isGood ? `figure-card scale-card-good` : `figure-card scale-card-bad`;
+        const tagCls = isGood ? `status-tag tag-pass` : `status-tag tag-fail`;
+        const tagLabel = isGood ? `Passes Carried Rule` : `Fails Rule / Scale`;
+        return `<article class="` + cardCls + `">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); flex-wrap:wrap;">
+            <span class="` + tagCls + `">` + tagLabel + `</span>
+            <span class="scale-example-meta">` + item.size + `</span>
+          </div>
+          <h3 class="scale-example-title">` + item.title + `</h3>
+          <p class="scale-example-body">` + item.why + `</p>
+        </article>`;
+      }).join(``);
+    }
+
+    function updateScaleCheck() {
+      const nameEl = document.getElementById(`scale-item-name`);
+      const sizeEl = document.getElementById(`scale-size-select`);
+      const eraEl = document.getElementById(`scale-era-select`);
+      const rect = document.getElementById(`scale-bar-rect`);
+      const barLabel = document.getElementById(`scale-bar-label`);
+      const verdict = document.getElementById(`scale-verdict`);
+      const vTitle = document.getElementById(`scale-verdict-title`);
+      const vText = document.getElementById(`scale-verdict-text`);
+
+      if (!nameEl || !sizeEl || !eraEl || !rect || !barLabel || !verdict || !vTitle || !vText) return;
+
+      appState.scaleItemName = nameEl.value;
+      appState.scaleSize = sizeEl.value;
+      appState.scaleEra = eraEl.value;
+
+      const hasName = appState.scaleItemName.trim().length >= 3;
+      const isSizeOk = appState.scaleSize !== `oversized`;
+      const isEraOk = appState.scaleEra === `authentic`;
+
+      if (appState.scaleSize === `pocket`) {
+        rect.setAttribute(`width`, `100`);
+        rect.setAttribute(`class`, `svg-pos-fill`);
+        barLabel.textContent = `Your Item: ~3–4" (Pocket Fit)`;
+      } else if (appState.scaleSize === `handheld`) {
+        rect.setAttribute(`width`, `200`);
+        rect.setAttribute(`class`, `svg-pos-fill`);
+        barLabel.textContent = `Your Item: ~5–8" (Haversack Fit)`;
+      } else {
+        rect.setAttribute(`width`, `320`);
+        rect.setAttribute(`class`, `svg-err-fill`);
+        barLabel.textContent = `Your Item: > 8" (Exceeds Capsule Zone)`;
+      }
+
+      verdict.classList.remove(`pass`, `warn`, `fail`);
+      if (!isSizeOk || !isEraOk) {
+        verdict.classList.add(`fail`);
+        vTitle.textContent = `Needs Adjustment Before Building`;
+        if (!isSizeOk && !isEraOk) {
+          vText.textContent = `Shrink your design under 8 inches AND swap modern/broad elements for one period-accurate 1861–1865 item.`;
+        } else if (!isSizeOk) {
+          vText.textContent = `Too large for the capsule! Scale it down to a miniature or choose a smaller pocket item carried by your person.`;
+        } else {
+          vText.textContent = `Choose one single item that existed in 1861–1865 rather than a modern object or multi-item scene.`;
+        }
+        appState.scaleChecked = false;
+      } else if (!hasName) {
+        verdict.classList.add(`warn`);
+        vTitle.textContent = `Enter Your Artifact Name Above`;
+        vText.textContent = `Size and era look good—type the specific object name to complete your Scale Check.`;
+        appState.scaleChecked = false;
+      } else {
+        verdict.classList.add(`pass`);
+        vTitle.textContent = `Scale & Rule Passed`;
+        vText.textContent = `"` + appState.scaleItemName.trim() + `" fits inside the portable capsule zone and aligns with 1861–1865 guidelines.`;
+        appState.scaleChecked = true;
+      }
+
+      updateReadiness();
+      saveState();
+    }
+
+    function sendScaleToPlaque() {
+      const nameVal = appState.scaleItemName.trim();
+      if (nameVal) {
+        appState.plaque.artifact = nameVal;
+        const plaqueArtEl = document.getElementById(`plaque-artifact`);
+        if (plaqueArtEl) plaqueArtEl.value = nameVal;
+      }
+      updatePlaquePreview();
+      switchTab(4);
+    }
+
+    function filterSymbolism(group) {
+      appState.symbolFilter = group;
+      const keys = [`all`, `soldiers`, `freedom`, `homefront`, `identity`];
+      keys.forEach(function(k) {
+        const el = document.getElementById(`sym-filter-` + k);
+        if (el) el.setAttribute(`aria-pressed`, k === group ? `true` : `false`);
+      });
+      renderSymbolismTable();
+      saveState();
+    }
+
+    function renderSymbolismTable() {
+      const tbody = document.getElementById(`symbolism-tbody`);
+      if (!tbody) return;
+      const rows = SYMBOLISM_DATA.filter(function(item) {
+        return appState.symbolFilter === `all` || item.group === appState.symbolFilter;
+      });
+      tbody.innerHTML = rows.map(function(item) {
+        const selected = item.id === appState.selectedSymbolId ? `selected` : ``;
+        return `<tr class="` + selected + `" onclick="selectSymbol('` + item.id + `')" tabindex="0" onkeydown="handleSymbolRowKey(event, '` + item.id + `')">
+          <td><strong>` + item.object + `</strong></td>
+          <td>` + item.symbolism + `</td>
+          <td style="color:var(--on-surface-variant);">` + item.groupsLabel + `</td>
+        </tr>`;
+      }).join(``);
+      renderSymbolInspector();
+    }
+
+    function handleSymbolRowKey(event, id) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectSymbol(id);
+      }
+    }
+
+    function selectSymbol(id) {
+      appState.selectedSymbolId = id;
+      appState.symbolExplored = true;
+      renderSymbolismTable();
+      updateReadiness();
+      saveState();
+    }
+
+    function renderSymbolInspector() {
+      const item = SYMBOLISM_DATA.find(function(x) { return x.id === appState.selectedSymbolId; }) || SYMBOLISM_DATA[0];
+      const gEl = document.getElementById(`sym-insp-group`);
+      const tEl = document.getElementById(`sym-insp-title`);
+      const fEl = document.getElementById(`sym-insp-finding`);
+      const oEl = document.getElementById(`sym-insp-object`);
+      const mEl = document.getElementById(`sym-insp-meaning`);
+      const pEl = document.getElementById(`sym-insp-people`);
+      if (!gEl || !tEl || !fEl || !oEl || !mEl || !pEl) return;
+
+      gEl.textContent = item.groupsLabel;
+      tEl.textContent = item.object;
+      fEl.textContent = item.finding;
+      oEl.textContent = item.object;
+      mEl.textContent = item.meaning;
+      pEl.textContent = item.people;
+    }
+
+    function applySymbolToPlaque() {
+      const item = SYMBOLISM_DATA.find(function(x) { return x.id === appState.selectedSymbolId; }) || SYMBOLISM_DATA[0];
+      appState.plaque.artifact = item.object;
+      appState.plaque.symbolism = `This artifact shows that ` + item.finding.toLowerCase() + ` It symbolizes ` + item.symbolism.toLowerCase() + ` because ` + item.meaning.charAt(0).toLowerCase() + item.meaning.slice(1);
+      const artEl = document.getElementById(`plaque-artifact`);
+      const symEl = document.getElementById(`plaque-symbolism`);
+      if (artEl) artEl.value = appState.plaque.artifact;
+      if (symEl) symEl.value = appState.plaque.symbolism;
+      updatePlaquePreview();
+      switchTab(4);
+    }
+
+    function getGallerySvg(id, large) {
+      const w = large ? `190` : `110`;
+      const h = large ? `135` : `88`;
+      if (id === `gal-bible`) {
+        return `<svg viewBox="0 0 140 100" width="` + w + `" height="` + h + `" aria-hidden="true">
+          <rect x="34" y="14" width="72" height="72" rx="3" class="svg-stone-fill"></rect>
+          <rect x="38" y="14" width="64" height="68" rx="2" class="svg-paper-fill"></rect>
+          <line x1="48" y1="14" x2="48" y2="82" class="svg-ink"></line>
+          <rect x="62" y="34" width="24" height="6" class="svg-gold-fill"></rect>
+          <rect x="71" y="25" width="6" height="24" class="svg-gold-fill"></rect>
+          <line x1="56" y1="62" x2="92" y2="62" class="svg-slate"></line>
+        </svg>`;
+      }
+      if (id === `gal-letter`) {
+        return `<svg viewBox="0 0 140 100" width="` + w + `" height="` + h + `" aria-hidden="true">
+          <rect x="18" y="22" width="104" height="58" rx="2" class="svg-paper-fill"></rect>
+          <polyline points="18,22 70,56 122,22" class="svg-ink"></polyline>
+          <rect x="25" y="29" width="22" height="16" class="svg-gold-fill"></rect>
+          <line x1="54" y1="34" x2="108" y2="34" class="svg-slate"></line>
+          <line x1="42" y1="66" x2="98" y2="66" class="svg-slate"></line>
+        </svg>`;
+      }
+      if (id === `gal-flower`) {
+        return `<svg viewBox="0 0 140 100" width="` + w + `" height="` + h + `" aria-hidden="true">
+          <rect x="32" y="12" width="76" height="76" rx="2" class="svg-paper-fill"></rect>
+          <path d="M70 76 L70 40" class="svg-slate"></path>
+          <path d="M70 60 Q54 54 58 46 Q68 50 70 60" class="svg-pos-fill"></path>
+          <circle cx="70" cy="34" r="10" class="svg-gold-fill"></circle>
+          <circle cx="60" cy="36" r="6" class="svg-slate-fill"></circle>
+          <circle cx="80" cy="36" r="6" class="svg-slate-fill"></circle>
+          <circle cx="70" cy="24" r="6" class="svg-slate-fill"></circle>
+        </svg>`;
+      }
+      if (id === `gal-carving`) {
+        return `<svg viewBox="0 0 140 100" width="` + w + `" height="` + h + `" aria-hidden="true">
+          <circle cx="70" cy="50" r="34" class="svg-stone-fill"></circle>
+          <polygon points="70,22 77,42 98,42 81,54 87,74 70,62 53,74 59,54 42,42 63,42" class="svg-gold-fill"></polygon>
+          <circle cx="70" cy="50" r="5" class="svg-paper-fill"></circle>
+        </svg>`;
+      }
+      if (id === `gal-cup`) {
+        return `<svg viewBox="0 0 140 100" width="` + w + `" height="` + h + `" aria-hidden="true">
+          <rect x="40" y="24" width="52" height="58" rx="3" class="svg-stone-fill"></rect>
+          <ellipse cx="66" cy="24" rx="26" ry="7" class="svg-paper-fill"></ellipse>
+          <path d="M92 36 Q112 36 112 52 Q112 68 92 68" class="svg-ink"></path>
+          <line x1="42" y1="68" x2="90" y2="68" class="svg-slate"></line>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 140 100" width="` + w + `" height="` + h + `" aria-hidden="true">
+        <rect x="28" y="28" width="58" height="44" rx="3" class="svg-paper-fill"></rect>
+        <ellipse cx="86" cy="50" rx="18" ry="22" class="svg-stone-fill"></ellipse>
+        <ellipse cx="86" cy="50" rx="8" ry="11" class="svg-paper-fill"></ellipse>
+        <line x1="48" y1="28" x2="48" y2="72" class="svg-slate"></line>
+        <line x1="56" y1="28" x2="56" y2="72" class="svg-slate"></line>
+      </svg>`;
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById(`gallery-cards-grid`);
+      if (!grid) return;
+      grid.innerHTML = GALLERY_ITEMS.map(function(item) {
+        const active = item.id === appState.selectedGalleryId ? `true` : `false`;
+        return `<button type="button" class="gallery-card" aria-pressed="` + active + `" onclick="selectGalleryItem('` + item.id + `')">
+          <div class="gallery-thumb">` + getGallerySvg(item.id, false) + `</div>
+          <div class="gallery-card-title">` + item.title + `</div>
+          <div class="gallery-card-dim">` + item.dim + `</div>
+        </button>`;
+      }).join(``);
+      renderGallerySpotlight();
+    }
+
+    function selectGalleryItem(id) {
+      appState.selectedGalleryId = id;
+      appState.galleryExplored = true;
+      renderGallery();
+      updateReadiness();
+      saveState();
+    }
+
+    function renderGallerySpotlight() {
+      const item = GALLERY_ITEMS.find(function(x) { return x.id === appState.selectedGalleryId; }) || GALLERY_ITEMS[0];
+      const svgBox = document.getElementById(`gallery-spotlight-svg`);
+      const dimEl = document.getElementById(`gallery-spot-dim`);
+      const titleEl = document.getElementById(`gallery-spot-title`);
+      const whoEl = document.getElementById(`gallery-spot-who`);
+      const histEl = document.getElementById(`gallery-spot-history`);
+      const tipEl = document.getElementById(`gallery-spot-tip`);
+      if (!svgBox || !dimEl || !titleEl || !whoEl || !histEl || !tipEl) return;
+
+      svgBox.innerHTML = getGallerySvg(item.id, true);
+      dimEl.textContent = item.dim;
+      titleEl.textContent = item.title;
+      whoEl.textContent = item.who;
+      histEl.textContent = item.history;
+      tipEl.textContent = item.tip;
+    }
+
+    function useGalleryInspiration() {
+      const item = GALLERY_ITEMS.find(function(x) { return x.id === appState.selectedGalleryId; }) || GALLERY_ITEMS[0];
+      appState.scaleItemName = item.title;
+      appState.scaleSize = `pocket`;
+      appState.scaleEra = `authentic`;
+      const sName = document.getElementById(`scale-item-name`);
+      const sSize = document.getElementById(`scale-size-select`);
+      const sEra = document.getElementById(`scale-era-select`);
+      if (sName) sName.value = item.title;
+      if (sSize) sSize.value = `pocket`;
+      if (sEra) sEra.value = `authentic`;
+      updateScaleCheck();
+
+      appState.selectedSymbolId = item.symbolId;
+      appState.plaque.artifact = item.title;
+      const pArt = document.getElementById(`plaque-artifact`);
+      if (pArt) pArt.value = item.title;
+      updatePlaquePreview();
+      switchTab(4);
+    }
+
+    function renderMaterialsChecklist() {
+      const matEl = document.getElementById(`materials-checklist`);
+      const safeEl = document.getElementById(`safety-checklist`);
+      if (!matEl || !safeEl) return;
+
+      matEl.innerHTML = APPROVED_MATERIALS.map(function(m) {
+        const checked = appState.checkedMaterials.indexOf(m.id) !== -1 ? `checked` : ``;
+        return `<label class="check-item">
+          <input type="checkbox" ` + checked + ` onchange="toggleMaterial('` + m.id + `', this.checked)">
+          <span class="check-text">
+            <strong>` + m.name + `</strong>
+            <span>` + m.desc + `</span>
+          </span>
+        </label>`;
+      }).join(``);
+
+      safeEl.innerHTML = SAFETY_CHECKS.map(function(s) {
+        const checked = appState.checkedSafety.indexOf(s.id) !== -1 ? `checked` : ``;
+        return `<label class="check-item">
+          <input type="checkbox" ` + checked + ` onchange="toggleSafety('` + s.id + `', this.checked)">
+          <span class="check-text">
+            <strong>` + s.name + `</strong>
+            <span>` + s.desc + `</span>
+          </span>
+        </label>`;
+      }).join(``);
+
+      updateMaterialsVerdict();
+    }
+
+    function toggleMaterial(id, checked) {
+      if (checked && appState.checkedMaterials.indexOf(id) === -1) {
+        appState.checkedMaterials.push(id);
+      } else if (!checked) {
+        appState.checkedMaterials = appState.checkedMaterials.filter(function(x) { return x !== id; });
+      }
+      updateMaterialsVerdict();
+      updateReadiness();
+      saveState();
+    }
+
+    function toggleSafety(id, checked) {
+      if (checked && appState.checkedSafety.indexOf(id) === -1) {
+        appState.checkedSafety.push(id);
+      } else if (!checked) {
+        appState.checkedSafety = appState.checkedSafety.filter(function(x) { return x !== id; });
+      }
+      updateMaterialsVerdict();
+      updateReadiness();
+      saveState();
+    }
+
+    function updateMaterialsVerdict() {
+      const box = document.getElementById(`materials-verdict`);
+      const title = document.getElementById(`materials-verdict-title`);
+      const text = document.getElementById(`materials-verdict-text`);
+      if (!box || !title || !text) return;
+
+      const matOk = appState.checkedMaterials.length >= 1;
+      const safeOk = appState.checkedSafety.length === SAFETY_CHECKS.length;
+
+      box.classList.remove(`pass`, `warn`, `fail`);
+      if (matOk && safeOk) {
+        box.classList.add(`pass`);
+        title.textContent = `Build Plan Approved for Day 8`;
+        text.textContent = `You selected ` + appState.checkedMaterials.length + ` approved craft material(s) and confirmed all 3 safety rules.`;
+      } else {
+        box.classList.add(`warn`);
+        title.textContent = `Checklist Incomplete (` + appState.checkedSafety.length + `/3 Safety Checks)`;
+        text.textContent = `Select at least 1 craft supply on the left and confirm all 3 safety checks above.`;
+      }
+    }
+
+    function loadPlaquePreset(idx) {
+      const p = PLAQUE_PRESETS[idx];
+      if (!p) return;
+      appState.plaque = {
+        person: p.person,
+        curator: p.curator,
+        artifact: p.artifact,
+        origin: p.origin,
+        usedby: p.usedby,
+        symbolism: p.symbolism,
+        thesis: p.thesis
+      };
+      syncPlaqueInputsFromState();
+      updatePlaquePreview();
+      saveState();
+    }
+
+    function syncPlaqueInputsFromState() {
+      const map = [
+        [`plaque-person`, `person`],
+        [`plaque-curator`, `curator`],
+        [`plaque-artifact`, `artifact`],
+        [`plaque-origin`, `origin`],
+        [`plaque-usedby`, `usedby`],
+        [`plaque-symbolism`, `symbolism`],
+        [`plaque-thesis`, `thesis`]
+      ];
+      map.forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.value = appState.plaque[pair[1]] || ``;
+      });
+    }
+
+    function updatePlaquePreview() {
+      const pPerson = document.getElementById(`plaque-person`);
+      const pCurator = document.getElementById(`plaque-curator`);
+      const pArtifact = document.getElementById(`plaque-artifact`);
+      const pOrigin = document.getElementById(`plaque-origin`);
+      const pUsedby = document.getElementById(`plaque-usedby`);
+      const pSymbolism = document.getElementById(`plaque-symbolism`);
+      const pThesis = document.getElementById(`plaque-thesis`);
+
+      if (pPerson) appState.plaque.person = pPerson.value;
+      if (pCurator) appState.plaque.curator = pCurator.value;
+      if (pArtifact) appState.plaque.artifact = pArtifact.value;
+      if (pOrigin) appState.plaque.origin = pOrigin.value;
+      if (pUsedby) appState.plaque.usedby = pUsedby.value;
+      if (pSymbolism) appState.plaque.symbolism = pSymbolism.value;
+      if (pThesis) appState.plaque.thesis = pThesis.value;
+
+      const titleEl = document.getElementById(`preview-title`);
+      const metaEl = document.getElementById(`preview-meta`);
+      const curEl = document.getElementById(`preview-curator`);
+      const para1El = document.getElementById(`preview-para-1`);
+      const para2El = document.getElementById(`preview-para-2`);
+      const pillsEl = document.getElementById(`rubric-pills`);
+      if (!titleEl || !metaEl || !curEl || !para1El || !para2El || !pillsEl) return;
+
+      const artName = appState.plaque.artifact.trim() || `[Artifact Title]`;
+      const personName = appState.plaque.person.trim() || `[Researched Person / Group]`;
+      const originTxt = appState.plaque.origin.trim() || `[Year & Region, 1861–1865]`;
+      const curatorTxt = appState.plaque.curator.trim() || `8th Grade Historian`;
+
+      titleEl.textContent = artName;
+      metaEl.textContent = personName + ` · ` + originTxt;
+      curEl.textContent = `CURATOR: ` + curatorTxt.toUpperCase();
+
+      const usedTxt = appState.plaque.usedby.trim();
+      const symTxt = appState.plaque.symbolism.trim();
+      const thesisTxt = appState.plaque.thesis.trim();
+
+      if (usedTxt) {
+        para1El.textContent = usedTxt + (appState.plaque.origin.trim() ? ` It comes from ` + appState.plaque.origin.trim() + `.` : ``);
+      } else {
+        para1El.textContent = `My artifact is a ` + artName + `. It was created in ` + originTxt + ` and carried by ` + personName + ` during the American Civil War.`;
+      }
+
+      if (symTxt || thesisTxt) {
+        para2El.textContent = (symTxt || `This artifact shows important daily realities and deeper symbolism from my research.`) + (thesisTxt ? ` ` + thesisTxt : ``);
+      } else {
+        para2El.textContent = `This artifact shows what daily life and struggles looked like for ` + personName + ` and symbolizes their deeper experiences. It supports my thesis because it provides concrete evidence of how the Civil War shaped their lives.`;
+      }
+
+      const hasOrigin = appState.plaque.origin.trim().length > 3 && appState.plaque.person.trim().length > 2;
+      const hasContext = usedTxt.length >= 20;
+      const hasSymbol = symTxt.length >= 20;
+      const hasThesis = thesisTxt.length >= 20;
+
+      const checks = [
+        { label: `Identity & Origin`, ok: hasOrigin && hasContext },
+        { label: `Symbolism Explained`, ok: hasSymbol },
+        { label: `Thesis Link`, ok: hasThesis }
+      ];
+
+      pillsEl.innerHTML = checks.map(function(c) {
+        const cls = c.ok ? `status-tag tag-pass` : `status-tag tag-warn`;
+        const mark = c.ok ? `✓ ` : `○ `;
+        return `<span class="` + cls + `">` + mark + c.label + `</span>`;
+      }).join(``);
+
+      updateReadiness();
+      saveState();
+    }
+
+    function getPlaquePlainText() {
+      const titleEl = document.getElementById(`preview-title`);
+      const metaEl = document.getElementById(`preview-meta`);
+      const curEl = document.getElementById(`preview-curator`);
+      const p1El = document.getElementById(`preview-para-1`);
+      const p2El = document.getElementById(`preview-para-2`);
+      const lines = [
+        titleEl ? titleEl.textContent : ``,
+        metaEl ? metaEl.textContent : ``,
+        curEl ? curEl.textContent : ``,
+        ``,
+        p1El ? p1El.textContent : ``,
+        ``,
+        p2El ? p2El.textContent : ``
+      ];
+      return lines.join(`\n`);
+    }
+
+    function copyPlaqueText() {
+      const txt = getPlaquePlainText();
+      const fb = document.getElementById(`copy-feedback`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          if (fb) fb.textContent = `Copied label text!`;
+        }).catch(function() {
+          if (fb) fb.textContent = `Select preview text to copy.`;
+        });
+      } else if (fb) {
+        fb.textContent = `Use Download .txt to save label.`;
+      }
+    }
+
+    function downloadPlaqueText() {
+      const txt = getPlaquePlainText();
+      const fb = document.getElementById(`copy-feedback`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: txt,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `civil-war-museum-plaque.txt`
+        });
+        if (fb) fb.textContent = `Downloaded .txt!`;
+      } else if (fb) {
+        fb.textContent = `Download ready in Notebook viewer.`;
+      }
+    }
+
+    function updateReadiness() {
+      const c0 = appState.scaleChecked;
+      const c1 = appState.symbolExplored;
+      const c2 = appState.galleryExplored;
+      const c3 = appState.checkedMaterials.length >= 1 && appState.checkedSafety.length === SAFETY_CHECKS.length;
+      const c4 = appState.plaque.usedby.trim().length >= 20 &&
+                 appState.plaque.symbolism.trim().length >= 20 &&
+                 appState.plaque.thesis.trim().length >= 20;
+
+      const flags = [c0, c1, c2, c3, c4];
+      let total = 0;
+      flags.forEach(function(done, i) {
+        if (done) total += 1;
+        const pip = document.getElementById(`pip-` + i);
+        const tabSt = document.getElementById(`tab-status-` + i);
+        if (pip) {
+          if (done) pip.classList.add(`done`);
+          else pip.classList.remove(`done`);
+        }
+        if (tabSt) tabSt.textContent = done ? `✓` : ``;
+      });
+
+      const countEl = document.getElementById(`readiness-count`);
+      const sumEl = document.getElementById(`readiness-summary`);
+      if (countEl) countEl.textContent = total + ` / 5 Checks`;
+      if (sumEl) {
+        if (total === 5) {
+          sumEl.textContent = `All 5 checks complete! You are ready for Day 8 Artifact Creation and your plaque submission.`;
+        } else {
+          sumEl.textContent = `Complete each tab’s check (` + total + ` of 5 done) to confirm your artifact plan.`;
+        }
+      }
+    }
+
+    function handleResetSandbox(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Sandbox`;
+
+      appState.activeTab = 0;
+      appState.scaleFilter = `all`;
+      appState.scaleItemName = ``;
+      appState.scaleSize = `pocket`;
+      appState.scaleEra = `authentic`;
+      appState.scaleChecked = false;
+      appState.symbolFilter = `all`;
+      appState.selectedSymbolId = `chains`;
+      appState.symbolExplored = false;
+      appState.selectedGalleryId = `gal-bible`;
+      appState.galleryExplored = false;
+      appState.checkedMaterials = [];
+      appState.checkedSafety = [];
+      appState.plaque = { person: ``, curator: ``, artifact: ``, origin: ``, usedby: ``, symbolism: ``, thesis: `` };
+
+      const sName = document.getElementById(`scale-item-name`);
+      const sSize = document.getElementById(`scale-size-select`);
+      const sEra = document.getElementById(`scale-era-select`);
+      if (sName) sName.value = ``;
+      if (sSize) sSize.value = `pocket`;
+      if (sEra) sEra.value = `authentic`;
+
+      syncPlaqueInputsFromState();
+      filterScaleExamples(`all`);
+      updateScaleCheck();
+      filterSymbolism(`all`);
+      renderGallery();
+      renderMaterialsChecklist();
+      updatePlaquePreview();
+      switchTab(0);
+      saveState();
+    }
+
+    async function initSandbox() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            Object.assign(appState, saved);
+            if (saved.plaque && typeof saved.plaque === `object`) {
+              appState.plaque = Object.assign({}, appState.plaque, saved.plaque);
+            }
+            if (!Array.isArray(appState.checkedMaterials)) appState.checkedMaterials = [];
+            if (!Array.isArray(appState.checkedSafety)) appState.checkedSafety = [];
+          }
+        }
+      } catch (e) {
+        // Fallback to clean initial state
+      }
+
+      const sName = document.getElementById(`scale-item-name`);
+      const sSize = document.getElementById(`scale-size-select`);
+      const sEra = document.getElementById(`scale-era-select`);
+      if (sName) sName.value = appState.scaleItemName || ``;
+      if (sSize) sSize.value = appState.scaleSize || `pocket`;
+      if (sEra) sEra.value = appState.scaleEra || `authentic`;
+
+      syncPlaqueInputsFromState();
+      renderScaleExamples();
+      updateScaleCheck();
+      renderSymbolismTable();
+      renderGallery();
+      renderMaterialsChecklist();
+      updatePlaquePreview();
+
+      const tabIdx = typeof appState.activeTab === `number` ? appState.activeTab : 0;
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`tab-btn-` + i);
+        const panel = document.getElementById(`panel-` + i);
+        if (btn) btn.setAttribute(`aria-selected`, i === tabIdx ? `true` : `false`);
+        if (panel) {
+          if (i === tabIdx) panel.classList.add(`active`);
+          else panel.classList.remove(`active`);
+        }
+      }
+      updateReadiness();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initSandbox();
+  </script>
+</body>
+</html>
